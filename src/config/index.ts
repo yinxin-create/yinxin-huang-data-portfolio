@@ -37,17 +37,17 @@ export const navBarLinks: NavBarLink[] = [
 
 export const homePageContent: HomePageContent = {
   seo: {
-    title: "Yinxin Huang | Data Analysis Projects",
+    title: "Yinxin Huang | Environmental Risks and Population Health",
     description:
-      "Yinxin Huang's portfolio of public data analyses, including World Bank projects in Python and a Chicago mortality analysis in R.",
+      "Yinxin Huang's portfolio in environmental epidemiology and global health, featuring a Chicago mortality analysis in R and cross-country comparisons using World Bank data.",
     image: openGraphImage,
     domain: siteDomain,
     url: siteUrl,
   },
-  role: "Public data analysis",
+  role: "Environmental Epidemiology · Global & Humanitarian Health",
   company: "Python, pandas, seaborn, matplotlib",
   description:
-    "A small portfolio using public indicators to practice data cleaning, comparison, chart design, and written interpretation.",
+    "I use public data to examine how environmental exposures relate to population health. My projects include an R analysis of heat, air pollution, and mortality in Chicago and cross-country comparisons of health and development indicators. I’m interested in applying these methods to understand environmental health risks in communities affected by humanitarian crises.",
   socialLinks,
   homeSocialLinks,
   links: [
