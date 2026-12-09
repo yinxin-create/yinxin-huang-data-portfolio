@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='547.20pt' height='259.20pt' viewBox='0 0 547.20 259.20'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #040718;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1NDcuMjB8MC4wMHwyNTkuMjA='>
+    <rect x='0.00' y='0.00' width='547.20' height='259.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NDcuMjB8MC4wMHwyNTkuMjA=)'>
+<rect x='0.00' y='0.00' width='547.20' height='259.20' style='stroke-width: 1.26; stroke: none; fill: #040718;' />
+</g>
+<defs>
+  <clipPath id='cpMTEzLjA0fDUzMS4yNnw5Ljk2fDIxOS45Mg=='>
+    <rect x='113.04' y='9.96' width='418.22' height='209.96' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTEzLjA0fDUzMS4yNnw5Ljk2fDIxOS45Mg==)'>
+<polyline points='113.04,162.66 531.26,162.66 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='113.04,67.22 531.26,67.22 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='189.31,219.92 189.31,9.96 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='267.95,219.92 267.95,9.96 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='346.59,219.92 346.59,9.96 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='425.23,219.92 425.23,9.96 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<polyline points='503.87,219.92 503.87,9.96 ' style='stroke-width: 1.26; stroke: #0F3751; stroke-linecap: butt;' />
+<line x1='425.23' y1='219.92' x2='425.23' y2='9.96' style='stroke-width: 1.26; stroke: #CBD1DD; stroke-dasharray: 6.73,6.73; stroke-linecap: butt;' />
+<line x1='364.92' y1='67.22' x2='512.25' y2='67.22' style='stroke-width: 1.81; stroke: #15F5D6; stroke-linecap: butt;' />
+<line x1='132.05' y1='162.66' x2='381.80' y2='162.66' style='stroke-width: 1.81; stroke: #15F5D6; stroke-linecap: butt;' />
+<circle cx='437.72' cy='67.22' r='3.41' style='stroke-width: 0.84; stroke: #15F5D6; fill: #15F5D6;' />
+<circle cx='254.31' cy='162.66' r='3.41' style='stroke-width: 0.84; stroke: #15F5D6; fill: #15F5D6;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1NDcuMjB8MC4wMHwyNTkuMjA=)'>
+<text x='107.21' y='166.60' text-anchor='end' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='97.25px' lengthAdjust='spacingAndGlyphs'>Respiratory disease</text>
+<text x='107.21' y='71.16' text-anchor='end' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='93.56px' lengthAdjust='spacingAndGlyphs'>Circulatory disease</text>
+<text x='189.31' y='233.63' text-anchor='middle' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>0.925</text>
+<text x='267.95' y='233.63' text-anchor='middle' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>0.950</text>
+<text x='346.59' y='233.63' text-anchor='middle' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>0.975</text>
+<text x='425.23' y='233.63' text-anchor='middle' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>1.000</text>
+<text x='503.87' y='233.63' text-anchor='middle' style='font-size: 11.00px;fill: #CBD1DD; font-family: "Arial";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>1.025</text>
+<text x='322.15' y='248.49' text-anchor='middle' style='font-size: 13.00px; font-weight: bold;fill: #CBD1DD; font-family: "Arial";' textLength='241.88px' lengthAdjust='spacingAndGlyphs'>Monthly deaths ratio per +5 µg/m³ PM₂.₅</text>
+</g>
+</g>
+</svg>

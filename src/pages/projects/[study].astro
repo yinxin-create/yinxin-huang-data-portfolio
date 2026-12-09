@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { featuredPageContent } from "../../config";
+import { healthStudies, type HealthStudy } from "../../config/environment-health";
+import { withBase } from "../../utils/paths";
+
+export function getStaticPaths() {
+  return healthStudies.map((study) => ({
+    params: { study: study.slug },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: HealthStudy;
+}
+
+const { study } = Astro.props;
+const assets = "/data/environment-health";
+const seo = {
+  ...featuredPageContent.seo,
+  title: `${study.title} | Yinxin Huang`,
+  description: study.description,
+  url: new URL(withBase(`/projects/${study.slug}`), Astro.site).toString(),
+};
+---
+
+<Layout seo={seo}>
+  <article class="mx-auto mt-10 max-w-6xl px-6">
+    <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <a class="underline-hover text-sm" href={withBase("/featured")}>← All projects</a>
+      <p class="subtitle">{study.dataset}</p>
+    </div>
+    <h1 class="mb-4 max-w-4xl text-3xl sm:text-4xl">{study.title}</h1>
+    <p class="mb-8 max-w-3xl text-lg opacity-85">{study.description}</p>
+
+    <section class="summary mb-8 rounded-lg border p-5 sm:p-6">
+      <h2 class="mb-2 text-2xl">What the data show</h2>
+      <p class="max-w-4xl">{study.findings}</p>
+    </section>
+
+    <div class="mb-10 grid gap-5">
+      {study.figures.map((figure) => (
+        <figure class="figure-panel rounded-lg border p-4 sm:p-6">
+          <h2 class="mb-4 text-xl">{figure.title}</h2>
+          <a
+            href={withBase(`${assets}/${figure.file}`)}
+            class="inline-block max-w-full"
+            aria-label={`Open full-size chart: ${figure.title}`}
+          >
+            <img src={withBase(`${assets}/${figure.file}`)} alt={figure.alt} class="h-auto max-w-full" />
+          </a>
+          <figcaption class="mt-3 text-sm opacity-85">{figure.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <section class="mb-9 grid gap-5 md:grid-cols-2">
+      <div>
+        <h2 class="mb-2 text-2xl">Data and methods</h2>
+        <p>{study.methods}</p>
+      </div>
+      <div>
+        <h2 class="mb-2 text-2xl">Limits of the comparison</h2>
+        <p>{study.limits}</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-3 text-2xl">Data and code</h2>
+      <ul class="mb-4 grid gap-1">
+        {study.sources.map((source) => (
+          <li><a class="underline-hover" href={source.url}>{source.title}</a></li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap gap-3">
+        <a class="button-link" href={withBase(`${assets}/analysis.R`)} download>
+          Download R script
+        </a>
+        {study.downloads.map((download) => (
+          <a class="button-link secondary" href={withBase(`${assets}/${download.url}`)} download>
+            {download.title}
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .summary,
+  .figure-panel {
+    border-color: var(--color-border);
+  }
+
+  .summary {
+    background: var(--color-bg-green);
+  }
+
+  .figure-panel {
+    min-width: 0;
+    background: var(--color-bg-elevated);
+  }
+</style>

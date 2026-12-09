@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { chicagoProject, featuredPageContent, featuredPosts } from "../config";
+import { healthStudies } from "../config/environment-health";
 import analysis from "../../public/data/world-bank-analysis.json";
 import { withBase } from "../utils/paths";
 
@@ -41,6 +42,22 @@ const caseStudies = [
 ];
 
 const generatedCaseStudies = analysis.projects;
+const [dengue, metals, california, water, exposure] = healthStudies;
+const projectLink = (study: typeof dengue) => ({
+  title: study.title,
+  description: study.description,
+  publisher: study.dataset,
+  url: `/projects/${study.slug}`,
+});
+const healthGroups = [
+  { title: "Climate and infectious disease", projects: [projectLink(dengue)] },
+  {
+    title: "Pollution and health",
+    projects: [chicagoProject, projectLink(california), projectLink(metals)],
+  },
+  { title: "Water, sanitation, and child health", projects: [projectLink(water)] },
+  { title: "Exposure mapping", projects: [projectLink(exposure)] },
+];
 ---
 
 <Layout seo={featuredPageContent.seo}>
@@ -48,14 +65,32 @@ const generatedCaseStudies = analysis.projects;
     <h1 class="mb-2 text-3xl">Data analysis projects</h1>
     <p class="subtitle mb-8">{featuredPageContent.subtitle}</p>
 
-    <article class="project-row mb-10">
-      <p class="mb-2 text-sm opacity-60">{chicagoProject.publisher}</p>
-      <h2 class="mb-2 text-2xl">{chicagoProject.title}</h2>
-      <p class="mb-4 opacity-75">{chicagoProject.description}</p>
-      <a href={withBase(chicagoProject.url)} class="gradient-link">
-        View R charts and results
-      </a>
-    </article>
+    <section class="mb-12" aria-labelledby="environmental-health-heading">
+      <h2 id="environmental-health-heading" class="mb-6 text-2xl">Environmental health</h2>
+      <div class="grid gap-7">
+        {healthGroups.map((group) => (
+          <div>
+            <h3 class="mb-3 text-lg font-semibold">{group.title}</h3>
+            <div class="health-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.projects.map((project) => (
+                <article class="project-row flex flex-col">
+                  <p class="mb-2 text-sm opacity-75">{project.publisher}</p>
+                  <h4 class="mb-2 text-lg font-semibold">{project.title}</h4>
+                  <p class="mb-4 max-w-2xl opacity-80">{project.description}</p>
+                  <a
+                    href={withBase(project.url)}
+                    class="gradient-link mt-auto self-start"
+                    aria-label={`View R charts: ${project.title}`}
+                  >
+                    View R charts and results
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <h2 class="mb-4 text-2xl">World Bank analyses</h2>
     <p class="mb-6 max-w-2xl opacity-75">
@@ -125,3 +160,9 @@ const generatedCaseStudies = analysis.projects;
     </div>
   </section>
 </Layout>
+
+<style>
+  .health-grid > :only-child {
+    grid-column: 1 / -1;
+  }
+</style>

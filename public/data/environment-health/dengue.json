@@ -1,0 +1,8 @@
+{
+  "weeks": 522,
+  "weather_weeks": 509,
+  "peak_cases": 85389,
+  "peak_week": "2024-05-05",
+  "differing_nowcasts": 0,
+  "residual_correlation": [0.1142627, -0.0533001]
+}

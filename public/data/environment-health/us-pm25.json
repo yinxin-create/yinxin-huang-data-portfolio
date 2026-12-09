@@ -1,0 +1,22 @@
+{
+  "counties": 5,
+  "possible_county_months": 180,
+  "available_death_rows": 360,
+  "matched_rows": 360,
+  "estimates": [
+    {
+      "exposure": "Circulatory disease",
+      "estimate": 1.003973,
+      "lower": 0.9808271,
+      "upper": 1.0276651,
+      "county_months": 180
+    },
+    {
+      "exposure": "Respiratory disease",
+      "estimate": 0.9456636,
+      "lower": 0.9067978,
+      "upper": 0.9861951,
+      "county_months": 180
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+"measure","category","prevalence_pct","weighted_children","flagged_small_sample"
+"Drinking-water source","Improved",4.8,8493,FALSE
+"Drinking-water source","Unimproved",0,27,TRUE
+"Drinking-water source","Surface water",3.3,53,FALSE
+"Toilet facility","Improved",4.6,6854,FALSE
+"Toilet facility","Unimproved",5.6,1688,FALSE
+"Toilet facility","Open defecation",0,32,TRUE

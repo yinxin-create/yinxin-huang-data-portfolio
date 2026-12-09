@@ -1,0 +1,56 @@
+{
+  "blood_sample": 7626,
+  "eligible_adults_with_blood_weights": 5792,
+  "analyzed_adults": 5535,
+  "strata": 15,
+  "estimates": [
+    {
+      "outcome": "Systolic pressure",
+      "exposure": "Lead",
+      "estimate": 1.5751421,
+      "lower": 0.9637729,
+      "upper": 2.1865113,
+      "adults": 5535
+    },
+    {
+      "outcome": "Systolic pressure",
+      "exposure": "Cadmium",
+      "estimate": 0.598525,
+      "lower": 0.1126658,
+      "upper": 1.0843841,
+      "adults": 5535
+    },
+    {
+      "outcome": "Systolic pressure",
+      "exposure": "Total mercury",
+      "estimate": 0.0893041,
+      "lower": -0.1697593,
+      "upper": 0.3483675,
+      "adults": 5535
+    },
+    {
+      "outcome": "Diastolic pressure",
+      "exposure": "Lead",
+      "estimate": 1.0514138,
+      "lower": 0.5642614,
+      "upper": 1.5385662,
+      "adults": 5535
+    },
+    {
+      "outcome": "Diastolic pressure",
+      "exposure": "Cadmium",
+      "estimate": 0.4603121,
+      "lower": 0.0823123,
+      "upper": 0.8383119,
+      "adults": 5535
+    },
+    {
+      "outcome": "Diastolic pressure",
+      "exposure": "Total mercury",
+      "estimate": 0.1229184,
+      "lower": -0.1283731,
+      "upper": 0.37421,
+      "adults": 5535
+    }
+  ]
+}

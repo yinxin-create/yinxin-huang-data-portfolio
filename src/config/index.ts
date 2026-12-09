@@ -95,7 +95,7 @@ export const featuredPageContent: FeaturedPageContent = {
   seo: {
     title: "Projects | Yinxin Huang",
     description:
-      "World Bank case studies in Python and a Chicago heat, air pollution, and mortality case study in R.",
+      "Environmental health case studies in R and cross-country development analyses in Python.",
     image: openGraphImage,
     domain: siteDomain,
     url: `${siteUrl}/featured`,
