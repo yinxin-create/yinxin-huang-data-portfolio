@@ -37,14 +37,19 @@ INDICATORS = {
 
 YEARS = range(2000, 2024)
 
+FIGURE_BACKGROUND = "#040718"
+PANEL_BACKGROUND = "#0a1426"
+GRID = "#21374d"
+INK = "#cbd1dd"
+
 PALETTE = {
-    "USA": "#2563eb",
-    "CHN": "#be3455",
-    "IND": "#d97706",
-    "DEU": "#0f766e",
-    "GBR": "#6b8f3a",
-    "BRA": "#7c3aed",
-    "ZAF": "#334155",
+    "USA": "#7896f9",
+    "CHN": "#f17af2",
+    "IND": "#e8bdf1",
+    "DEU": "#15f5d6",
+    "GBR": "#18ec91",
+    "BRA": "#a859c0",
+    "ZAF": INK,
 }
 
 
@@ -158,21 +163,21 @@ def setup_style() -> None:
         style="whitegrid",
         font="DejaVu Sans",
         rc={
-            "axes.facecolor": "#fffdf8",
-            "figure.facecolor": "#f5f9f8",
-            "grid.color": "#d7dde4",
-            "axes.edgecolor": "#d7dde4",
-            "axes.labelcolor": "#2f3e46",
-            "xtick.color": "#52616b",
-            "ytick.color": "#52616b",
-            "text.color": "#132a34",
+            "axes.facecolor": PANEL_BACKGROUND,
+            "figure.facecolor": FIGURE_BACKGROUND,
+            "grid.color": GRID,
+            "axes.edgecolor": GRID,
+            "axes.labelcolor": INK,
+            "xtick.color": INK,
+            "ytick.color": INK,
+            "text.color": INK,
         },
     )
 
 
 def add_title(fig: plt.Figure, title: str, subtitle: str) -> None:
-    fig.text(0.02, 0.985, title, fontsize=23, weight="bold", color="#132a34", va="top")
-    fig.text(0.02, 0.947, subtitle, fontsize=12.5, color="#52616b", va="top")
+    fig.text(0.02, 0.985, title, fontsize=23, weight="bold", color=INK, va="top")
+    fig.text(0.02, 0.947, subtitle, fontsize=12.5, color=INK, va="top")
 
 
 def plot_gdp_complex(panel: pd.DataFrame, metrics: pd.DataFrame) -> None:
@@ -235,15 +240,15 @@ def plot_gdp_complex(panel: pd.DataFrame, metrics: pd.DataFrame) -> None:
     )
     for row in scatter.itertuples():
         axes[1, 0].text(row.gdp_volatility + 0.04, row.gdp_cagr, row.country_code, fontsize=10, weight="bold")
-    axes[1, 0].axhline(scatter["gdp_cagr"].median(), color="#94a3b8", linestyle="--", linewidth=1)
-    axes[1, 0].axvline(scatter["gdp_volatility"].median(), color="#94a3b8", linestyle="--", linewidth=1)
+    axes[1, 0].axhline(scatter["gdp_cagr"].median(), color=INK, linestyle="--", linewidth=1)
+    axes[1, 0].axvline(scatter["gdp_volatility"].median(), color=INK, linestyle="--", linewidth=1)
     axes[1, 0].set_title("Growth pace vs. volatility", loc="left", fontsize=13, weight="bold")
     axes[1, 0].set_xlabel("GDP YoY volatility")
     axes[1, 0].set_ylabel("GDP CAGR")
 
     recovery = metrics.sort_values("recovery_since_2019", ascending=False)
     recovery_palette = {
-        row.country_code: "#0f766e" if row.recovery_since_2019 >= 0 else "#be3455"
+        row.country_code: "#15f5d6" if row.recovery_since_2019 >= 0 else "#f17af2"
         for row in recovery.itertuples()
     }
     sns.barplot(
@@ -255,7 +260,7 @@ def plot_gdp_complex(panel: pd.DataFrame, metrics: pd.DataFrame) -> None:
         legend=False,
         ax=axes[1, 1],
     )
-    axes[1, 1].axvline(0, color="#475569", linewidth=1)
+    axes[1, 1].axvline(0, color=INK, linewidth=1)
     axes[1, 1].set_title("Latest GDP vs. 2019 baseline", loc="left", fontsize=13, weight="bold")
     axes[1, 1].set_xlabel("Change since 2019")
     axes[1, 1].set_ylabel("")
@@ -319,7 +324,7 @@ def plot_digital_complex(panel: pd.DataFrame, metrics: pd.DataFrame) -> None:
         cmap=sns.diverging_palette(18, 185, s=72, l=56, as_cmap=True),
         center=0,
         linewidths=1,
-        linecolor="#fffdf8",
+        linecolor=PANEL_BACKGROUND,
         cbar_kws={"label": "Z-score"},
         ax=axes[1, 0],
     )
@@ -337,7 +342,7 @@ def plot_digital_complex(panel: pd.DataFrame, metrics: pd.DataFrame) -> None:
         vmin=0,
         vmax=1,
         linewidths=1,
-        linecolor="#fffdf8",
+        linecolor=PANEL_BACKGROUND,
         cbar=False,
         ax=axes[1, 1],
     )

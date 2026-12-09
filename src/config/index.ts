@@ -39,12 +39,12 @@ export const homePageContent: HomePageContent = {
   seo: {
     title: "Yinxin Huang | Data Analysis Projects",
     description:
-      "Yinxin Huang's portfolio of World Bank data analyses using Python, pandas, seaborn, and matplotlib.",
+      "Yinxin Huang's portfolio of public data analyses, including World Bank projects in Python and a Chicago mortality analysis in R.",
     image: openGraphImage,
     domain: siteDomain,
     url: siteUrl,
   },
-  role: "World Bank data analysis",
+  role: "Public data analysis",
   company: "Python, pandas, seaborn, matplotlib",
   description:
     "A small portfolio using public indicators to practice data cleaning, comparison, chart design, and written interpretation.",
@@ -95,12 +95,12 @@ export const featuredPageContent: FeaturedPageContent = {
   seo: {
     title: "Projects | Yinxin Huang",
     description:
-      "World Bank data analyses covering growth quality, digital development, and prosperity context.",
+      "World Bank case studies in Python and a Chicago heat, air pollution, and mortality case study in R.",
     image: openGraphImage,
     domain: siteDomain,
     url: `${siteUrl}/featured`,
   },
-  subtitle: "Python analyses using World Bank Open Data.",
+  subtitle: "Public data case studies in Python and R.",
 };
 
 export const nowPageContent: NowPageContent = {

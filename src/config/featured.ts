@@ -1,5 +1,13 @@
 import type { FeaturedPost } from "../types/config";
 
+export const chicagoProject = {
+  title: "Chicago Heat, Air Pollution, and Mortality",
+  description:
+    "An R time-series analysis of daily heat, PM₁₀, ozone, and mortality in Chicago from 1987 to 2000.",
+  url: "/projects/chicago-mortality",
+  publisher: "R · dlnm · ggplot2",
+};
+
 export const featuredPosts: FeaturedPost[] = [
   {
     title: "GDP Growth Quality and Resilience",

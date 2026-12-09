@@ -1,0 +1,92 @@
+{
+  "first_day": "1987-01-01",
+  "last_day": "2000-12-31",
+  "calendar_days": 5114,
+  "model_days": 4509,
+  "missing_pm10": 251,
+  "r_version": "4.6.0",
+  "dlnm_version": "2.4.10",
+  "estimates": [
+    {
+      "outcome": "All non-accidental",
+      "exposure": "Heat",
+      "compared": "28 °C vs 22 °C, lags 0–7",
+      "model_days": 4509,
+      "rr": 1.08180766,
+      "lower": 1.04941717,
+      "upper": 1.11519789
+    },
+    {
+      "outcome": "All non-accidental",
+      "exposure": "PM10",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.0027435,
+      "lower": 0.99965191,
+      "upper": 1.00584466
+    },
+    {
+      "outcome": "All non-accidental",
+      "exposure": "Ozone",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.01526155,
+      "lower": 1.00782436,
+      "upper": 1.02275362
+    },
+    {
+      "outcome": "Cardiovascular",
+      "exposure": "Heat",
+      "compared": "28 °C vs 22 °C, lags 0–7",
+      "model_days": 4509,
+      "rr": 1.17499885,
+      "lower": 1.1213122,
+      "upper": 1.23125594
+    },
+    {
+      "outcome": "Cardiovascular",
+      "exposure": "PM10",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.00120466,
+      "lower": 0.99645389,
+      "upper": 1.00597808
+    },
+    {
+      "outcome": "Cardiovascular",
+      "exposure": "Ozone",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.02478053,
+      "lower": 1.01321225,
+      "upper": 1.0364809
+    },
+    {
+      "outcome": "Respiratory",
+      "exposure": "Heat",
+      "compared": "28 °C vs 22 °C, lags 0–7",
+      "model_days": 4509,
+      "rr": 1.15404153,
+      "lower": 1.04043362,
+      "upper": 1.28005461
+    },
+    {
+      "outcome": "Respiratory",
+      "exposure": "PM10",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.00225724,
+      "lower": 0.99218534,
+      "upper": 1.01243138
+    },
+    {
+      "outcome": "Respiratory",
+      "exposure": "Ozone",
+      "compared": "+10 units, 3-day mean",
+      "model_days": 4509,
+      "rr": 1.01678474,
+      "lower": 0.99253862,
+      "upper": 1.04162314
+    }
+  ]
+}

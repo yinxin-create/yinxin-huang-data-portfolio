@@ -1,0 +1,223 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { chicagoProject, featuredPageContent } from "../../config";
+import { withBase } from "../../utils/paths";
+import analysis from "../../../public/data/chicago/summary.json";
+
+const assets = "/data/chicago";
+const datasetUrl =
+  "https://cran.r-project.org/web/packages/dlnm/refman/dlnm.html#chicagoNMMAPS";
+const seo = {
+  ...featuredPageContent.seo,
+  title: `${chicagoProject.title} | Yinxin Huang`,
+  description: chicagoProject.description,
+  url: new URL(withBase(chicagoProject.url), Astro.site).toString(),
+};
+const [heat] = analysis.estimates;
+const formatCount = (count: number) => count.toLocaleString("en-US");
+---
+
+<Layout seo={seo}>
+  <section class="mx-auto mt-10 max-w-6xl px-6">
+    <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <a class="underline-hover text-sm" href={withBase("/featured")}>
+        ← All projects
+      </a>
+      <p class="subtitle">{chicagoProject.publisher}</p>
+    </div>
+    <h1 class="mb-4 max-w-3xl text-3xl sm:text-4xl">{chicagoProject.title}</h1>
+    <p class="mb-7 max-w-3xl text-lg opacity-80">
+      How were hot days and short-term air pollution associated with daily
+      non-accidental, cardiovascular, and respiratory deaths in Chicago?
+    </p>
+
+    <div class="mb-8 grid gap-3 sm:grid-cols-3">
+      <div class="metric-panel">
+        <span class="metric-label">Date range</span>
+        <strong
+          >{analysis.first_day.slice(0, 4)}–{
+            analysis.last_day.slice(0, 4)
+          }</strong
+        >
+      </div>
+      <div class="metric-panel">
+        <span class="metric-label">Daily records</span>
+        <strong>{formatCount(analysis.calendar_days)}</strong>
+      </div>
+      <div class="metric-panel">
+        <span class="metric-label">Days in each model</span>
+        <strong>{formatCount(analysis.model_days)}</strong>
+      </div>
+    </div>
+
+    <section class="finding mb-8 rounded-lg border p-5 sm:p-6">
+      <h2 class="mb-2 text-2xl">
+        Hotter days were associated with higher mortality
+      </h2>
+      <p class="max-w-3xl">
+        At 28 °C versus 22 °C, estimated non-accidental mortality was
+        <strong>{((heat.rr - 1) * 100).toFixed(1)}% higher</strong> across lags 0–7
+        days (95% CI {((heat.lower - 1) * 100).toFixed(1)}% to
+        {((heat.upper - 1) * 100).toFixed(1)}% higher). Ozone estimates were
+        above 1 with intervals excluding 1 for non-accidental and cardiovascular
+        deaths. All three PM₁₀ intervals included 1.
+      </p>
+    </section>
+
+    <div class="mb-10 grid items-start gap-4 lg:grid-cols-2">
+      <figure class="chart-panel">
+        <h2 class="mb-1 text-xl">Mortality on warmer days</h2>
+        <p class="mb-3 text-sm opacity-80">All non-accidental deaths</p>
+        <img
+          src={withBase(`${assets}/heat-curve.svg`)}
+          width="475"
+          height="292"
+          alt="The relative risk curve rises above the 22 degree Celsius reference at warmer temperatures. Dots mark 22 and 28 degrees Celsius."
+        />
+        <figcaption class="mt-3 text-sm opacity-80">
+          Cumulative estimate across lags 0–7 days. Shading shows the pointwise
+          95% confidence interval.
+        </figcaption>
+      </figure>
+      <figure class="chart-panel">
+        <h2 class="mb-1 text-xl">Estimates by exposure and cause</h2>
+        <p class="mb-3 text-sm opacity-80">
+          Adjusted relative risk with separate scales by exposure
+        </p>
+        <img
+          src={withBase(`${assets}/relative-risks.svg`)}
+          width="475"
+          height="414"
+          alt="Nine relative risk estimates with 95% confidence intervals. Heat estimates are the largest. The PM10 intervals cross 1."
+        />
+        <figcaption class="mt-3 text-sm opacity-80">
+          Heat compares 28 °C with 22 °C across lags 0–7. PM₁₀ and ozone each
+          compare a 10-unit increase in the three-day average. The dashed line
+          marks a relative risk of 1.
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="mb-10" aria-labelledby="estimate-heading">
+      <h2 id="estimate-heading" class="mb-3 text-2xl">Model estimates</h2>
+      <div class="estimates overflow-x-auto rounded-lg border">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr>
+              <th scope="col">Cause of death</th>
+              <th scope="col">Exposure</th>
+              <th scope="col"
+                >RR <span class="whitespace-nowrap">(95% CI)</span></th
+              >
+            </tr>
+          </thead>
+          <tbody>
+            {
+              analysis.estimates.map((estimate) => (
+                <tr>
+                  <th scope="row" class="font-medium">
+                    {estimate.outcome}
+                  </th>
+                  <td>{estimate.exposure.replace("PM10", "PM₁₀")}</td>
+                  <td class="tabular-nums">
+                    <strong>{estimate.rr.toFixed(4)}</strong>{" "}
+                    <span class="inline-block whitespace-nowrap">
+                      ({estimate.lower.toFixed(4)}–{estimate.upper.toFixed(4)})
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-3xl">
+      <h2 class="mb-3 text-2xl">Data and methods</h2>
+      <p class="mb-3">
+        The models use <code>chicagoNMMAPS</code> from the National Morbidity, Mortality,
+        and Air Pollution Study. Three quasi-Poisson regressions estimate associations
+        for daily death counts. Temperature is modeled nonlinearly using <code
+          >dlnm</code
+        > over lags 0–7. PM₁₀ and ozone enter linearly as averages over the current
+        and previous two days. Models adjust for day of week, dew point, seasonality,
+        and long-term time trends.
+      </p>
+      <p class="mb-5">
+        PM₁₀ is missing on {formatCount(analysis.missing_pm10)} source days. Lags
+        were built on the full daily calendar before excluding incomplete model rows.
+        Pollution values are reconstructed in the source dataset, so contrasts are
+        reported in dataset units. These are observational associations from one
+        city and period.
+      </p>
+      <p class="mb-3 text-sm opacity-75">
+        Generated with R {analysis.r_version}, dlnm {analysis.dlnm_version}, and
+        ggplot2.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a class="button-link" href={withBase(`${assets}/analysis.R`)} download>
+          Download R script
+        </a>
+        <a
+          class="button-link secondary"
+          href={withBase(`${assets}/estimates.csv`)}
+          download
+        >
+          Download estimates CSV
+        </a>
+        <a class="button-link secondary" href={datasetUrl}
+          >Dataset documentation</a
+        >
+      </div>
+    </section>
+  </section>
+</Layout>
+
+<style>
+  .finding {
+    border-color: var(--color-border);
+    background: var(--color-bg-green);
+  }
+
+  .finding strong {
+    color: var(--color-accent);
+  }
+
+  .estimates {
+    border-color: var(--color-border);
+    background: var(--color-bg-elevated);
+  }
+
+  thead {
+    background: var(--color-bg-blue);
+  }
+
+  .chart-panel {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elevated);
+    padding: 1rem;
+  }
+
+  .chart-panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  th,
+  td {
+    padding: 0.65rem clamp(0.45rem, 2vw, 1rem);
+    vertical-align: top;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  tbody tr:nth-child(3n + 1):not(:first-child) {
+    border-top-width: 2px;
+  }
+</style>

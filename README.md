@@ -1,6 +1,6 @@
 # Yinxin Huang Data Portfolio
 
-Personal portfolio site for Yinxin Huang, built around World Bank data analysis projects.
+Personal portfolio site for Yinxin Huang, with World Bank data analyses in Python and a Chicago time-series analysis in R.
 
 ## What This Site Shows
 
@@ -20,6 +20,12 @@ The project section currently includes three World Bank analyses:
 3. Prosperity Context Beyond Headline GDP
 
 Chart assets are stored in `public/media/`, and the supporting analysis data is stored in `public/data/world-bank-analysis.json`.
+
+The Chicago case study uses [`dlnm::chicagoNMMAPS`](https://cran.r-project.org/web/packages/dlnm/refman/dlnm.html#chicagoNMMAPS). Its charts and model estimates are committed under `public/data/chicago/` so that the site build can use them directly. To regenerate them from the repository root, install the R packages `dlnm`, `ggplot2`, `svglite`, and `jsonlite`, then run:
+
+```bash
+Rscript public/data/chicago/analysis.R
+```
 
 ## Local Development
 

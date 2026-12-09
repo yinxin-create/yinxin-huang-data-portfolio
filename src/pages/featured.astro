@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { featuredPageContent, featuredPosts } from "../config";
+import { chicagoProject, featuredPageContent, featuredPosts } from "../config";
 import analysis from "../../public/data/world-bank-analysis.json";
 import { withBase } from "../utils/paths";
 
@@ -45,14 +45,24 @@ const generatedCaseStudies = analysis.projects;
 
 <Layout seo={featuredPageContent.seo}>
   <section class="mx-auto mt-10 max-w-6xl px-6">
-    <h1 class="mb-2 text-3xl">World Bank data analysis projects</h1>
+    <h1 class="mb-2 text-3xl">Data analysis projects</h1>
     <p class="subtitle mb-8">{featuredPageContent.subtitle}</p>
-    <p class="mb-10 max-w-2xl opacity-75">
+
+    <article class="project-row mb-10">
+      <p class="mb-2 text-sm opacity-60">{chicagoProject.publisher}</p>
+      <h2 class="mb-2 text-2xl">{chicagoProject.title}</h2>
+      <p class="mb-4 opacity-75">{chicagoProject.description}</p>
+      <a href={withBase(chicagoProject.url)} class="gradient-link">
+        View R charts and results
+      </a>
+    </article>
+
+    <h2 class="mb-4 text-2xl">World Bank analyses</h2>
+    <p class="mb-6 max-w-2xl opacity-75">
       I used World Bank Open Data as the raw source, then rebuilt the work
       around three questions: growth quality, digital development, and
       prosperity beyond headline GDP.
     </p>
-
     <div class="grid gap-8">
       {featuredPosts.map((project, index) => (
         <article class="project-card" id={caseStudies[index].id}>
@@ -67,7 +77,7 @@ const generatedCaseStudies = analysis.projects;
           />
           <div class="p-5">
             <p class="mb-2 text-sm opacity-60">{project.publisher}</p>
-            <h2 class="mb-3 text-2xl">{project.title}</h2>
+            <h3 class="kanit mb-3 text-2xl">{project.title}</h3>
             <p class="mb-5 opacity-75">{project.description}</p>
 
             <div class="mb-5 grid gap-3 lg:grid-cols-2">

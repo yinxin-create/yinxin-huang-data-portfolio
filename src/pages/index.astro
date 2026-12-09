@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { featuredPosts, homePageContent, identity } from "../config";
+import { chicagoProject, featuredPosts, homePageContent } from "../config";
 import Link from "../components/Link.astro";
 import { withBase } from "../utils/paths";
 ---
@@ -14,9 +14,9 @@ import { withBase } from "../utils/paths";
           Public data, cleaned and explained.
         </h1>
         <p class="mb-8 max-w-2xl text-lg opacity-80">
-          {identity.name} uses World Bank Open Data to practice the kind of
-          work analysts do every day: collect data, clean it, compare countries
-          fairly, make charts, and write down what the numbers actually suggest.
+          Case studies using World Bank indicators and Chicago’s daily health
+          and weather records. Each project traces the work from data
+          preparation to charts and interpretation.
         </p>
       </div>
 
@@ -65,11 +65,11 @@ import { withBase } from "../utils/paths";
     <div class="grid gap-4 sm:grid-cols-3">
       <div class="metric-panel">
         <span class="metric-label">Core stack</span>
-        <strong>Python · SQL · BI</strong>
+        <strong>Python · R · SQL · BI</strong>
       </div>
       <div class="metric-panel">
-        <span class="metric-label">Data source</span>
-        <strong>World Bank API</strong>
+        <span class="metric-label">Data sources</span>
+        <strong>World Bank · NMMAPS</strong>
       </div>
       <div class="metric-panel">
         <span class="metric-label">Project style</span>
@@ -81,28 +81,30 @@ import { withBase } from "../utils/paths";
   <section class="mx-auto mt-16 max-w-6xl px-6">
     <div class="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl">Selected World Bank analyses</h2>
-        <p class="mt-2 opacity-60">
-          Three small but complete analyses using public economic and
-          development indicators.
-        </p>
+        <h2 class="text-2xl">Selected analyses</h2>
       </div>
       <a class="underline-hover text-sm" href={withBase("/featured")}>View all</a>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-3">
-      {featuredPosts.map((project) => (
-        <article class="project-row">
-          <div>
-            <p class="mb-2 text-sm opacity-60">{project.publisher}</p>
-            <h3 class="mb-2 text-xl font-semibold">{project.title}</h3>
-            <p class="mb-4 opacity-75">{project.description}</p>
-            <a href={withBase(project.url)} class="gradient-link">
-              Read case study
-            </a>
-          </div>
-        </article>
-      ))}
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [...featuredPosts, chicagoProject].map((project) => (
+          <article class="project-row">
+            <div>
+              <p class="mb-2 text-sm opacity-60">{project.publisher}</p>
+              <h3 class="mb-2 text-xl font-semibold">{project.title}</h3>
+              <p class="mb-4 opacity-75">{project.description}</p>
+              <a
+                href={withBase(project.url)}
+                class="gradient-link"
+                aria-label={`Read case study: ${project.title}`}
+              >
+                Read case study
+              </a>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 
@@ -133,8 +135,8 @@ import { withBase } from "../utils/paths";
       <div class="skill-panel">
         <h3>Tools used</h3>
         <p>
-          Python, pandas, seaborn, matplotlib, SQL-style table thinking, and
-          short written notes for each result.
+          Python, R, SQL-style table thinking, and short written notes for each
+          result.
         </p>
       </div>
     </div>
