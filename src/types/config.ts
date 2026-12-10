@@ -1,9 +1,3 @@
-export type NavBarLink = {
-  title: string;
-  url: string;
-  external?: boolean;
-};
-
 export type SocialLink = {
   title: string;
   url: string;
@@ -20,8 +14,7 @@ export type SourceLink = {
 
 export type Identity = {
   name: string;
-  logo: string;
-  email: string;
+  portrait: { url: string; alt: string };
 };
 
 export type SEOInfo = {
@@ -35,16 +28,8 @@ export type SEOInfo = {
 export type HomePageContent = {
   seo: SEOInfo;
   role: string;
-  company: string;
   description: string;
-  socialLinks: SocialLink[];
-  homeSocialLinks: SocialLink[];
-  links: {
-    title: string;
-    url: string;
-    icon: string;
-    external?: boolean;
-  }[];
+  background: string;
 };
 
 export type ResumeItem = {
@@ -60,30 +45,6 @@ export type ResumeItem = {
 export type MusicPlaylist = {
   title: string;
   url: string;
-};
-
-export type AboutPageContent = {
-  seo: SEOInfo;
-  subtitle: string;
-  about: {
-    description: string;
-    image_l: {
-      url: string;
-      alt: string;
-    };
-    image_r: {
-      url: string;
-      alt: string;
-    };
-  };
-  work: {
-    description: string;
-    items: ResumeItem[];
-  };
-  connect: {
-    description: string;
-    links: SocialLink[];
-  };
 };
 
 export type NowPageContent = {
@@ -105,22 +66,4 @@ export type ProjectPageContent = {
   seo: SEOInfo;
   subtitle: string;
   projects: Project[];
-};
-
-export type FeaturedPageContent = {
-  seo: SEOInfo;
-  subtitle: string;
-};
-
-export type FeaturedPost = {
-  title: string;
-  description: string;
-  image: {
-    url: string;
-    alt: string;
-  };
-  date: string;
-  url: string;
-  author: string;
-  publisher: string;
 };

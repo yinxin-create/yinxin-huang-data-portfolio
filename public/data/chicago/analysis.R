@@ -159,3 +159,6 @@ ggsave(file.path(output, "heat-curve.svg"), heat_chart, device = svglite::svglit
        width = 6.6, height = 4.05, units = "in")
 ggsave(file.path(output, "relative-risks.svg"), forest_chart, device = svglite::svglite,
        width = 6.6, height = 5.75, units = "in")
+
+session <- trimws(capture.output(sessionInfo()), which = "right")
+writeLines(session, file.path(output, "session-info.txt"))

@@ -1,0 +1,112 @@
+---
+import analysis from "../../public/data/chicago/summary.json";
+
+const missing = analysis.missing_pm10.toLocaleString("en-US");
+---
+
+<div class="model-details mt-6 grid gap-6">
+  <section class="min-w-0" aria-labelledby="chicago-estimates">
+    <h4 id="chicago-estimates" class="mb-2 font-semibold">Model estimates</h4>
+    <div class="estimates overflow-x-auto rounded-lg border">
+      <table
+        class="w-full border-collapse text-left text-sm"
+        aria-labelledby="chicago-estimates"
+      >
+        <thead>
+          <tr>
+            <th scope="col">Cause of death</th>
+            <th scope="col">Exposure</th>
+            <th scope="col">RR (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            analysis.estimates.map((estimate) => (
+              <tr>
+                <th scope="row" class="font-medium">
+                  {estimate.outcome}
+                </th>
+                <td>{estimate.exposure.replace("PM10", "PM₁₀")}</td>
+                <td class="tabular-nums">
+                  <strong>{estimate.rr.toFixed(4)}</strong>
+                  <span class="inline-block whitespace-nowrap">
+                    ({estimate.lower.toFixed(4)}–{estimate.upper.toFixed(4)})
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="min-w-0 text-sm" aria-labelledby="chicago-formula">
+    <h4 id="chicago-formula" class="mb-2 text-base font-semibold">
+      Model specification
+    </h4>
+    <p class="mb-3">
+      Separate quasi-Poisson models with a log link used the same formula for
+      daily non-accidental, cardiovascular, and respiratory deaths.
+    </p>
+    <p class="model-formula mb-3 rounded-lg border p-3">
+      <code
+        >outcome ~ temp_basis + pm10_mean + o3_mean + ns(dptp, df = 3) +
+        ns(time, df = 98) + dow</code
+      >
+    </p>
+    <p class="mb-3">
+      The temperature cross-basis uses natural splines with 4 degrees of freedom
+      for temperature and 3 for lag. The time spline uses 7 degrees of freedom
+      per year across 14 years to account for seasonality and longer trends. Day
+      of week enters as a factor.
+    </p>
+    <p class="mb-3">
+      Daily mean air temperature is in °C and dew point in °F. PM₁₀ (µg/m³) and
+      ozone (ppb) use reconstructed monitor series, averaged over the current
+      and preceding two days. Reconstructed concentrations can take negative
+      values.
+    </p>
+    <p class="mb-3">
+      PM₁₀ is missing on {missing} days. The script constructs lags on the full calendar
+      before excluding incomplete rows.
+    </p>
+    <p>
+      To rerun, install dlnm, ggplot2, svglite, and jsonlite, then run
+      <code>Rscript public/data/chicago/analysis.R</code> from the repository root.
+      The R session information below records the versions used to reproduce the
+      estimates.
+    </p>
+  </section>
+</div>
+
+<style>
+  @media (min-width: 900px) {
+    .model-details {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .estimates,
+  .model-formula {
+    border-color: var(--color-border);
+    background: var(--color-bg-elevated);
+  }
+
+  .model-formula {
+    overflow-wrap: anywhere;
+  }
+
+  thead {
+    background: var(--color-bg-blue);
+  }
+
+  th,
+  td {
+    padding: 0.45rem clamp(0.35rem, 1vw, 0.75rem);
+    vertical-align: top;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+</style>

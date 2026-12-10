@@ -7,6 +7,8 @@ interface Figure {
   file: string;
   alt: string;
   caption: string;
+  width: number;
+  height: number;
 }
 
 interface Resource {
@@ -18,9 +20,10 @@ export interface HealthStudy {
   slug: string;
   title: string;
   dataset: string;
-  description: string;
+  question: string;
   methods: string;
   findings: string;
+  contribution: string;
   limits: string;
   figures: Figure[];
   sources: Resource[];
@@ -38,7 +41,8 @@ export const healthStudies: HealthStudy[] = [
     slug: "sao-paulo-dengue",
     title: "Weather and Reported Dengue in São Paulo",
     dataset: "InfoDengue · Brazil · 2016–2025",
-    description: "A retrospective comparison of weekly temperature, relative humidity, and reported dengue cases in São Paulo municipality.",
+    question: "How did weekly temperature and humidity relate to reported dengue in São Paulo?",
+    contribution: "Prepared the weekly dataset, checked nowcasts against reported counts, and plotted the comparisons.",
     methods:
       `The InfoDengue export contains ${formatCount(dengueResults.weeks)} citywide epidemiological weeks. The time series uses reported cases. The weather comparison uses ${formatCount(dengueResults.weather_weeks)} complete weeks and removes calendar-month and calendar-year averages from both weather and the log of reported cases per 100,000 residents.`,
     findings:
@@ -49,12 +53,16 @@ export const healthStudies: HealthStudy[] = [
       {
         title: "Weekly reported cases",
         file: "dengue-weeks.svg",
+        width: 547,
+        height: 277,
         alt: "Weekly reported dengue cases in São Paulo on a logarithmic axis, with the largest peak in 2024.",
         caption: "Equal steps on the vertical axis represent a tenfold change in the number of cases.",
       },
       {
         title: "Weather and dengue after accounting for month and year",
         file: "dengue-weather.svg",
+        width: 547,
+        height: 310,
         alt: "Two scatterplots show a small upward trend for temperature and a near-flat trend for relative humidity.",
         caption: "Each point is one week. The fitted lines summarize two separate descriptive comparisons.",
       },
@@ -66,7 +74,8 @@ export const healthStudies: HealthStudy[] = [
     slug: "nhanes-blood-metals",
     title: "Blood Metals and Measured Blood Pressure",
     dataset: "NHANES · United States · 2021–2023",
-    description: "Survey-weighted estimates for blood lead, cadmium, and total mercury in relation to measured systolic and diastolic blood pressure.",
+    question: "How were blood lead, cadmium, and mercury associated with adult blood pressure?",
+    contribution: "Linked NHANES files, defined the survey design, and estimated associations by metal and outcome.",
     methods:
       `Linked lab, examination, demographics, and body-measure files by respondent ID. The analysis includes ${formatCount(nhanesResults.analyzed_adults)} adults aged 20 or older with at least two readings for each blood-pressure measure and complete model variables. Two weighted regressions include the three log₂ metal concentrations together and account for age, sex, and body mass index. Standard errors use the survey strata, clusters, and phlebotomy weights.`,
     findings:
@@ -76,6 +85,8 @@ export const healthStudies: HealthStudy[] = [
     figures: [{
       title: "Estimated blood-pressure differences per doubling of exposure",
       file: "nhanes-metals.svg",
+      width: 547,
+      height: 374,
       alt: "Six adjusted blood-pressure estimates. Lead and cadmium intervals are above zero and the mercury intervals cross zero.",
       caption: "Points show adjusted differences in mm Hg. Horizontal lines show design-based 95% confidence intervals.",
     }],
@@ -89,7 +100,8 @@ export const healthStudies: HealthStudy[] = [
     slug: "california-pm25-mortality",
     title: "Fine Particles and Cause-Specific Mortality in Southern California",
     dataset: "EPA AirData + CDC WONDER · 2022–2024",
-    description: "County-month comparisons of monitored PM₂.₅ and circulatory or respiratory deaths across five Southern California counties.",
+    question: "How did monthly PM₂.₅ relate to circulatory and respiratory deaths in five Southern California counties?",
+    contribution: "Filtered daily measurements, matched exposure and mortality by county-month, and fitted the models.",
     methods:
       `Quality-filtered PM₂.₅ readings were averaged from station-day to county-day to county-month. The sample covers Los Angeles, Orange, Riverside, San Bernardino, and San Diego counties. Requiring at least 20 days of monitoring yielded ${formatCount(pmResults.matched_rows)} matched county-month records across two cause-of-death groups. Quasi-Poisson regressions account for county-by-year differences, calendar month, and the number of days in each month.`,
     findings:
@@ -99,6 +111,8 @@ export const healthStudies: HealthStudy[] = [
     figures: [{
       title: "Adjusted county-month death-count ratios",
       file: "us-pm25-mortality.svg",
+      width: 547,
+      height: 259,
       alt: "The circulatory estimate is close to 1 with an interval crossing 1. The respiratory estimate is below 1.",
       caption: "The comparison is a 5 µg/m³ higher monthly mean PM₂.₅. Lines indicate model-based 95% confidence intervals.",
     }],
@@ -115,7 +129,8 @@ export const healthStudies: HealthStudy[] = [
     slug: "bangladesh-wash-diarrhea",
     title: "Water, Sanitation, and Childhood Diarrhea in Bangladesh",
     dataset: "Bangladesh DHS · 2022",
-    description: "Published survey estimates of recent diarrhea in children under five, grouped by household drinking water source and toilet facility.",
+    question: "How did reported diarrhea prevalence in children under five vary by household water source and toilet type?",
+    contribution: "Transcribed and replotted the survey table, marking estimates based on small samples.",
     methods:
       "Replotted the weighted prevalence and denominators published in Bangladesh DHS 2022 Table 10.7. Diarrhea refers to the two weeks before the interview. Parentheses and hollow points mark the table’s estimates based on 25–49 unweighted observations.",
     findings:
@@ -125,6 +140,8 @@ export const healthStudies: HealthStudy[] = [
     figures: [{
       title: "Two-week prevalence by household water source and toilet type",
       file: "dhs-wash.svg",
+      width: 547,
+      height: 378,
       alt: "Weighted prevalence by water source and toilet type. Small-sample estimates are marked separately.",
       caption: "The dashed line marks the 4.8% overall prevalence. Numbers beside category labels are weighted child counts.",
     }],
@@ -138,7 +155,8 @@ export const healthStudies: HealthStudy[] = [
     slug: "china-pm25-exposure",
     title: "Mapping Annual PM₂.₅ Across China",
     dataset: "ChinaHighPM₂.₅ (CHAP) · 2022 and 2025",
-    description: "A spatial comparison of ground-level annual PM₂.₅ estimates from the CHAP 1 km product.",
+    question: "Where did the 2022 and 2025 annual maps show higher PM₂.₅ concentrations?",
+    contribution: "Processed the source grids and prepared comparable maps with a common concentration scale.",
     methods:
       "Read the annual Version 4 NetCDF grids in R. The maps use the same concentration scale for both years. Each display cell averages valid concentrations over a 16 × 16 block of the 1 km source grid, equivalent to about 0.16° on the map.",
     findings:
@@ -148,6 +166,8 @@ export const healthStudies: HealthStudy[] = [
     figures: [{
       title: "Annual PM₂.₅ concentration, 2022 and 2025",
       file: "chap-pm25.svg",
+      width: 677,
+      height: 331,
       alt: "Maps of China for 2022 and 2025. A common scale highlights higher annual fine-particle concentrations in parts of northern and eastern China.",
       caption: "Colors use a shared scale in µg/m³. Empty areas are outside the valid source grid.",
     }],

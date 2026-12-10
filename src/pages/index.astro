@@ -1,142 +1,82 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { chicagoProject, featuredPosts, homePageContent } from "../config";
-import Link from "../components/Link.astro";
+import ChicagoMethods from "../components/ChicagoMethods.astro";
+import ProjectShowcase from "../components/ProjectShowcase.astro";
+import {
+  chicagoProject,
+  environmentalProjects,
+  homePageContent,
+  identity,
+  worldBankProjects,
+} from "../config";
 import { withBase } from "../utils/paths";
+
+const { portrait } = identity;
+const projects = [...environmentalProjects, ...worldBankProjects];
 ---
 
 <Layout seo={homePageContent.seo}>
-  <section class="mx-auto mt-10 max-w-6xl px-6">
-    <div class="hero-grid">
+  <div class="mx-auto max-w-6xl px-6">
+    <div id="about" class="introduction pt-9">
       <div>
-        <p class="subtitle mb-3">{homePageContent.role}</p>
-        <h1 class="mb-5 text-4xl leading-tight sm:text-5xl">
+        <div class="mb-4 flex items-center gap-3">
+          <img
+            src={withBase(portrait.url)}
+            alt={portrait.alt}
+            width="58"
+            height="58"
+            class="portrait"
+            decoding="async"
+          />
+          <p class="field font-semibold">{homePageContent.role}</p>
+        </div>
+        <h1 class="text-3xl leading-tight sm:text-5xl">
           Environmental Risks and Population Health
         </h1>
-        <p class="mb-8 max-w-2xl text-lg opacity-80">
-          {homePageContent.description}
-        </p>
       </div>
-
-      <div class="profile-photo-grid hero-photos">
-        <img
-          src={withBase("/img/profile-main.jpg")}
-          alt="Profile portrait"
-          width={360}
-          height={360}
-          loading="eager"
-          decoding="async"
-          class="profile-photo"
-        />
-        <img
-          src={withBase("/img/profile-about.jpg")}
-          alt="Profile moment"
-          width={360}
-          height={360}
-          loading="eager"
-          decoding="async"
-          class="profile-photo"
-        />
-        <img
-          src={withBase("/img/profile-third.jpg")}
-          alt="Profile moment"
-          width={360}
-          height={360}
-          loading="eager"
-          decoding="async"
-          class="profile-photo"
-        />
+      <div class="max-w-xl">
+        <p class="mb-3">{homePageContent.description}</p>
+        <p class="opacity-85">{homePageContent.background}</p>
       </div>
     </div>
 
-    <div class="mb-10 flex flex-wrap gap-3">
-      {homePageContent.links.map((link) => (
-        <Link
-          text={link.title}
-          href={link.url}
-          external={link.external}
-          icon={link.icon}
-        />
-      ))}
-    </div>
-
-    <div class="grid gap-4 sm:grid-cols-3">
-      <div class="metric-panel">
-        <span class="metric-label">Core stack</span>
-        <strong>Python · R · SQL · BI</strong>
-      </div>
-      <div class="metric-panel">
-        <span class="metric-label">Data sources</span>
-        <strong>World Bank · NMMAPS</strong>
-      </div>
-      <div class="metric-panel">
-        <span class="metric-label">Project style</span>
-        <strong>Case studies</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="mx-auto mt-16 max-w-6xl px-6">
-    <div class="mb-6 flex items-end justify-between gap-4">
-      <div>
-        <h2 class="text-2xl">Selected analyses</h2>
-      </div>
-      <a class="underline-hover text-sm" href={withBase("/featured")}>View all</a>
-    </div>
-
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <section id="projects" class="mt-8" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="mb-4 text-3xl">Research projects</h2>
       {
-        [...featuredPosts, chicagoProject].map((project) => (
-          <article class="project-row">
-            <div>
-              <p class="mb-2 text-sm opacity-60">{project.publisher}</p>
-              <h3 class="mb-2 text-xl font-semibold">{project.title}</h3>
-              <p class="mb-4 opacity-75">{project.description}</p>
-              <a
-                href={withBase(project.url)}
-                class="gradient-link"
-                aria-label={`Read case study: ${project.title}`}
-              >
-                Read case study
-              </a>
-            </div>
-          </article>
+        projects.map((project) => (
+          <ProjectShowcase project={project}>
+            {project.id === chicagoProject.id && <ChicagoMethods />}
+          </ProjectShowcase>
         ))
       }
-    </div>
-  </section>
-
-  <section class="mx-auto mt-16 max-w-6xl px-6">
-    <h2 class="mb-5 text-2xl">How I worked</h2>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="skill-panel">
-        <h3>Data collection</h3>
-        <p>
-          Pulling World Bank API data into country-year tables that can be
-          checked, reused, and charted.
-        </p>
-      </div>
-      <div class="skill-panel">
-        <h3>Metric design</h3>
-        <p>
-          Comparing totals with per-person metrics, growth rates, volatility,
-          and recovery from a baseline year.
-        </p>
-      </div>
-      <div class="skill-panel">
-        <h3>Chart choices</h3>
-        <p>
-          Using line charts, rankings, heatmaps, and bubble charts only where
-          they help answer the question.
-        </p>
-      </div>
-      <div class="skill-panel">
-        <h3>Tools used</h3>
-        <p>
-          Python, R, SQL-style table thinking, and short written notes for each
-          result.
-        </p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Layout>
+
+<style>
+  .introduction {
+    display: grid;
+    align-items: end;
+    gap: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .introduction {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .portrait {
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    object-position: center 36%;
+    aspect-ratio: 1;
+  }
+
+  .field {
+    color: var(--color-accent-pink);
+  }
+</style>

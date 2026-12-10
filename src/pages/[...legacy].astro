@@ -1,0 +1,56 @@
+---
+import { environmentalProjects } from "../config/featured";
+import { withBase } from "../utils/paths";
+
+export function getStaticPaths() {
+  return [
+    { params: { legacy: "about" }, props: { anchor: "about" } },
+    {
+      params: { legacy: "featured" },
+      props: { anchor: "projects", preserveFragment: true },
+    },
+    ...environmentalProjects.map(({ id }) => ({
+      params: { legacy: `projects/${id}` },
+      props: { anchor: id },
+    })),
+  ];
+}
+
+interface Props {
+  anchor: string;
+  preserveFragment?: boolean;
+}
+
+const { anchor, preserveFragment } = Astro.props;
+const destination = withBase(`/#${anchor}`);
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-featured-redirect={preserveFragment ? destination : undefined}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(withBase("/"), Astro.site)} />
+    <title>Yinxin Huang’s research portfolio</title>
+    <script is:inline>
+      const featured = document.documentElement.dataset.featuredRedirect;
+      if (featured) {
+        const target = new URL(featured, location.origin);
+        const previousAnchors = {
+          "#environmental-health": "#projects",
+          "#world-bank": "#gdp-scale-growth",
+        };
+        if (location.hash)
+          target.hash = previousAnchors[location.hash] || location.hash;
+        location.replace(target.href);
+      }
+    </script>
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+  </head>
+  <body>
+    <p><a href={destination}>Yinxin Huang’s research portfolio</a></p>
+  </body>
+</html>
