@@ -29,10 +29,21 @@ export const homePageContent: HomePageContent = {
     url: `${siteUrl}/`,
   },
   role: "Environmental Epidemiology · Humanitarian Health",
-  description:
-    "I study how heat, air pollution, and living conditions relate to health, with an interest in communities affected by conflict or displacement.",
-  background:
-    "I study Global Humanitarian Studies (BSc) at University College London. My research includes development aid and mortality, and food provision by community kitchens in Sudan.",
+  education: {
+    program: "Global Humanitarian Studies (BSc)",
+    institution: "University College London",
+    status: "Current student",
+  },
+  researchInterests: [
+    "Heat & health",
+    "Air pollution",
+    "Living conditions",
+    "Health in conflict & displacement",
+  ],
+  researchExperience: [
+    "Development aid & mortality",
+    "Food provision by community kitchens in Sudan",
+  ],
 };
 
 export const nowPageContent: NowPageContent = {

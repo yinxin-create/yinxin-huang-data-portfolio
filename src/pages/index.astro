@@ -12,6 +12,7 @@ import {
 import { withBase } from "../utils/paths";
 
 const { portrait } = identity;
+const { education, researchInterests, researchExperience } = homePageContent;
 const projects = [...environmentalProjects, ...worldBankProjects];
 ---
 
@@ -34,10 +35,33 @@ const projects = [...environmentalProjects, ...worldBankProjects];
           Environmental Risks and Population Health
         </h1>
       </div>
-      <div class="max-w-xl">
-        <p class="mb-3">{homePageContent.description}</p>
-        <p class="opacity-85">{homePageContent.background}</p>
-      </div>
+      <dl class="profile-summary">
+        <div>
+          <dt class="profile-label">Education</dt>
+          <dd>
+            <p class="font-semibold">{education.program}</p>
+            <p class="text-sm opacity-85">
+              {education.institution} · {education.status}
+            </p>
+          </dd>
+        </div>
+        <div>
+          <dt class="profile-label">Research interests</dt>
+          <dd>
+            <ul class="topic-list" role="list">
+              {researchInterests.map((topic) => <li>{topic}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt class="profile-label">Research experience</dt>
+          <dd>
+            <ul class="list-disc space-y-0.5 pl-4 text-sm">
+              {researchExperience.map((experience) => <li>{experience}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
     </div>
 
     <section id="projects" class="mt-8" aria-labelledby="projects-heading">
@@ -56,7 +80,7 @@ const projects = [...environmentalProjects, ...worldBankProjects];
 <style>
   .introduction {
     display: grid;
-    align-items: end;
+    align-items: center;
     gap: 1rem;
   }
 
@@ -64,6 +88,52 @@ const projects = [...environmentalProjects, ...worldBankProjects];
     .introduction {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       gap: 3rem;
+    }
+  }
+
+  .profile-summary {
+    display: grid;
+    gap: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .profile-summary {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+      padding: 0 0 0 1.5rem;
+    }
+  }
+
+  .profile-label {
+    margin-bottom: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .topic-list li {
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-bg);
+    color: var(--color-text);
+    padding: 0.12rem 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 639px) {
+    .topic-list li {
+      padding-inline: 0.5rem;
+      font-size: 0.8125rem;
     }
   }
 

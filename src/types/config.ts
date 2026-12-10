@@ -28,8 +28,9 @@ export type SEOInfo = {
 export type HomePageContent = {
   seo: SEOInfo;
   role: string;
-  description: string;
-  background: string;
+  education: { program: string; institution: string; status: string };
+  researchInterests: string[];
+  researchExperience: string[];
 };
 
 export type ResumeItem = {
